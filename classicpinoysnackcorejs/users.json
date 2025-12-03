@@ -1,0 +1,20 @@
+[
+    {
+        "username": "super",
+        "password": "$2y$10$bUkj2AjVtAo8uM5H5G\/wdOr5CWB\/NS5vCYzh3AGug3XSXqHhup5ta",
+        "role": "superadmin",
+        "active": true
+    },
+    {
+        "username": "adminuser1",
+        "password": "$2y$10$N4vmCQmtsgzUuj.hkDDDOukGmXDHR8gBLNo9Glduj2FxzCbpj3rQW",
+        "role": "admin",
+        "active": true
+    },
+    {
+        "username": "adminuser2",
+        "password": "$2y$10$e9srzPsWVUl\/nW9uziVMUO8XyklHO\/EoK6sLSh1f1mkSe.l2w2ZzK",
+        "role": "admin",
+        "active": true
+    }
+]

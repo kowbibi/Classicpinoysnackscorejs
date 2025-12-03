@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Chickadees",
+        "price": 20,
+        "image": "https:\/\/smallgirlbigappetite.wordpress.com\/wp-content\/uploads\/2011\/07\/junk-food-sept.jpg"
+    },
+    {
+        "name": "Pompoms",
+        "price": 15,
+        "image": "https:\/\/tindahannimangpilousa.com\/cdn\/shop\/files\/IMG_6428.jpg?v=1694470212&width=713"
+    },
+    {
+        "name": "E-Aji",
+        "price": 25,
+        "image": "https:\/\/img.21food.com\/20110609\/product\/1306916289848.jpg"
+    },
+    {
+        "name": "Cheezy Spicy",
+        "price": 65,
+        "image": "https:\/\/imartgrocersph.com\/wp-content\/uploads\/2020\/09\/Cheezy-Spicy-and-Cheesy-70g.png"
+    },
+    {
+        "name": "Cheezy Cheese",
+        "price": 65,
+        "image": "https:\/\/imartgrocersph.com\/wp-content\/uploads\/2020\/09\/Cheezy-Cheese-70g.png"
+    }
+]

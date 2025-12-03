@@ -1,0 +1,32 @@
+document.querySelectorAll('.snackForm').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const cash = form.querySelector('input[name="cash"]').value;
+    const quantity = form.querySelector('input[name="quantity"]').value;
+    const snack = form.dataset.snack;
+    const price = form.dataset.price;
+    const resultDiv = form.nextElementSibling;
+
+    try {
+      const response = await fetch('api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ snack, price, cash, quantity })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        resultDiv.style.color = "green";
+        resultDiv.innerHTML = `✅ Transaction successful! Your change is ₱${data.change}.`;
+      } else {
+        resultDiv.style.color = "red";
+        resultDiv.innerHTML = `❌ ${data.message}`;
+      }
+    } catch (error) {
+      resultDiv.style.color = "red";
+      resultDiv.innerHTML = "⚠️ Server error — please try again.";
+    }
+  });
+});

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classic Pinoy Snacks</title>
+  <script src="script.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      padding-right: 220px;
+      transition: padding-right 0.3s ease;
+    }
+    body.sidebar-closed {
+      padding-right: 20px;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 100vh;
+      background: #2c3e50;
+      padding: 20px;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .sidebar-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 15px 18px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: background 0.3s, transform 0.3s;
+      z-index: 1001;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sidebar-toggle:hover {
+      background: #34495e;
+      transform: scale(1.1);
+    }
+    .sidebar-toggle:active {
+      transform: scale(0.95);
+    }
+    .sidebar-close {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 10px;
+      transition: background 0.3s;
+    }
+    .sidebar-close:hover {
+      background: #c0392b;
+    }
+    .sidebar h3 {
+      color: #fff;
+      margin-top: 0;
+      font-size: 16px;
+      border-bottom: 1px solid #34495e;
+      padding-bottom: 10px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover {
+      background: #2980b9;
+    }
+    .sidebar a.reports {
+      background: #27ae60;
+    }
+    .sidebar a.reports:hover {
+      background: #229954;
+    }
+    .snack {
+      display: inline-block;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px;
+      width: 250px;
+      background-color: #fff;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    input {
+      margin: 5px;
+      padding: 8px;
+      width: 80%;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+    button {
+      margin-top: 8px;
+      padding: 10px 15px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e68900;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="sidebar-closed">
+  <button class="sidebar-toggle" title="Open Sidebar">☰</button>
+  
+  <div class="sidebar">
+    <button class="sidebar-close" title="Close Sidebar">✕ Close</button>
+    <h3>Admin & Reports</h3>
+    <a href="login.php">Admin Login</a>
+    <a href="reports.php" target="_blank" class="reports">View Reports</a>
+  </div>
+
+  <h1>🍪 Classic Pinoy Snacks</h1>
+  <p>Enter cash and quantity for your favorite throwback snacks!</p>
+
+  <div id="products"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sidebar behavior using plain JavaScript
+      const sidebar = document.querySelector('.sidebar');
+      const toggleBtn = document.querySelector('.sidebar-toggle');
+      const closeBtn = document.querySelector('.sidebar-close');
+      const sidebarKey = 'sidebarOpen';
+
+      function setSidebar(open) {
+        if (!sidebar || !toggleBtn || !closeBtn) return;
+        if (open) {
+          sidebar.classList.add('open');
+          document.body.classList.remove('sidebar-closed');
+          localStorage.setItem(sidebarKey, 'true');
+        } else {
+          sidebar.classList.remove('open');
+          document.body.classList.add('sidebar-closed');
+          localStorage.setItem(sidebarKey, 'false');
+        }
+      }
+
+      // Restore previous sidebar state
+      const wasOpen = localStorage.getItem(sidebarKey) === 'true';
+      setSidebar(wasOpen);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => setSidebar(true));
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setSidebar(false));
+      }
+
+      // Load products using core JavaScript helper from script.js
+      if (typeof loadProducts === 'function') {
+        loadProducts();
+      }
+    });
+  </script>
+</body>
+</html>

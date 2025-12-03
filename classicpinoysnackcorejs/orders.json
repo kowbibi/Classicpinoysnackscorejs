@@ -1,0 +1,72 @@
+[
+    {
+        "snack": "Chickadees",
+        "price": 20,
+        "quantity": 1,
+        "total": 20,
+        "cash": 20,
+        "change": 0,
+        "created_at": "2025-11-03T16:40:18+01:00",
+        "added_by": "guest"
+    },
+    {
+        "snack": "Cheezy Spicy",
+        "price": 65,
+        "quantity": 1,
+        "total": 65,
+        "cash": 70,
+        "change": 5,
+        "created_at": "2025-11-04T02:17:15+01:00",
+        "added_by": "guest"
+    },
+    {
+        "snack": "Cheezy Spicy",
+        "price": 65,
+        "quantity": 2,
+        "total": 130,
+        "cash": 200,
+        "change": 70,
+        "created_at": "2025-11-04T02:17:53+01:00",
+        "added_by": "guest"
+    },
+    {
+        "snack": "E-Aji",
+        "price": 25,
+        "quantity": 5,
+        "total": 125,
+        "cash": 200,
+        "change": 75,
+        "created_at": "2025-11-04T02:19:24+01:00",
+        "added_by": "guest"
+    },
+    {
+        "snack": "Chickadees",
+        "price": 20,
+        "quantity": 1,
+        "total": 20,
+        "cash": 20,
+        "change": 0,
+        "created_at": "2025-11-04T02:35:22+01:00",
+        "added_by": "guest"
+    },
+    {
+        "snack": "Pompoms",
+        "price": 15,
+        "quantity": 1,
+        "total": 15,
+        "cash": 20,
+        "change": 5,
+        "created_at": "2025-11-04T02:35:29+01:00",
+        "added_by": "guest"
+    },
+    {
+        "snack": "Cheezy Cheese",
+        "price": 65,
+        "quantity": 1,
+        "total": 65,
+        "cash": 70,
+        "change": 5,
+        "created_at": "2025-11-04T02:38:14+01:00",
+        "added_by": "guest"
+    }
+]
